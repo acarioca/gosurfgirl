@@ -24,6 +24,9 @@ img { max-width: 100%; }
   --on-ocean-muted: #E3E9EA;
   --display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --hand: var(--display);
+  /* Sticky header height: top offset (grows under the iPhone status bar) + 62px pill. */
+  --header-top: max(12px, env(safe-area-inset-top, 0px));
+  --header-h: calc(var(--header-top) + 62px);
   --radius: 22px;
   --shadow: 0 24px 44px -22px rgba(11, 68, 91, 0.45);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

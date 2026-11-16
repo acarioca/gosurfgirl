@@ -12,7 +12,7 @@ main { flex: 1; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
+  padding: var(--header-top) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
   pointer-events: none;
 }
 .nav-shell {
@@ -84,14 +84,14 @@ main { flex: 1; }
 .menu-panel {
   position: fixed; inset: 0; z-index: 45;
   display: flex; flex-direction: column;
-  padding: 108px max(28px, env(safe-area-inset-left, 0px)) 0;
+  padding: calc(var(--header-h) + 34px) max(28px, env(safe-area-inset-left, 0px)) 0;
   background: var(--sand); color: var(--ink);
   overflow-y: auto;
-  clip-path: circle(0px at calc(100% - 44px) 42px);
+  clip-path: circle(0px at calc(100% - 44px) calc(var(--header-h) - 31px));
   visibility: hidden;
   transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.6s;
 }
-.menu-panel.is-open { clip-path: circle(150% at calc(100% - 44px) 42px); visibility: visible; transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s; }
+.menu-panel.is-open { clip-path: circle(150% at calc(100% - 44px) calc(var(--header-h) - 31px)); visibility: visible; transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s; }
 .menu-panel ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .menu-panel li { opacity: 0; transform: translateY(26px); transition: opacity 0.4s, transform 0.4s var(--ease); }
 .menu-panel.is-open li { opacity: 1; transform: none; transition-delay: calc(0.18s + var(--i) * 0.05s); }
