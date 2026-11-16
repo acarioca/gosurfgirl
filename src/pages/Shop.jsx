@@ -1,4 +1,4 @@
-import Logo from '../components/Logo.jsx'
+import VoucherCard from '../components/VoucherCard.jsx'
 import { Cta, SectionHead } from '../components/Blocks.jsx'
 
 const products = [
@@ -21,30 +21,6 @@ const products = [
     text: 'Caps, T-shirts and tote bags with the Go Surf Girl logo.',
   },
 ]
-
-function VoucherCard() {
-  return (
-    <div className="vmini" role="img" aria-label="Go Surf Girl gift voucher">
-      <div className="vm-left">
-        <div className="vm-seal">
-          <Logo stroke="#F7F3EC" strokeWidth={2.6} />
-          <span>
-            G<i>o</i> S<i>urf</i> G<i>irl</i>
-          </span>
-        </div>
-        <p className="vm-gv">GIFT VOUCHER</p>
-        <p className="vm-slogan">Ride waves with confidence</p>
-      </div>
-      <div className="vm-right">
-        <p className="vm-title">A gift of surfing</p>
-        <p className="vm-field">FOR</p>
-        <p className="vm-field">FROM</p>
-        <p className="vm-field">YOUR GIFT</p>
-        <p className="vm-field">MESSAGE</p>
-      </div>
-    </div>
-  )
-}
 
 export default function Shop() {
   return (
