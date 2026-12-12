@@ -1,5 +1,5 @@
 import Logo from './Logo.jsx'
-import { nav, site } from '../data/site.js'
+import { features, nav, site, vouchersHref } from '../data/site.js'
 
 const YEAR = new Date().getFullYear()
 
@@ -31,12 +31,16 @@ export default function Footer() {
                 <li>
                   <a href="#contact">Send an enquiry</a>
                 </li>
+                {features.whatsapp && (
+                  <li>
+                    <a href={site.whatsapp} target="_blank" rel="noopener">
+                      WhatsApp
+                    </a>
+                  </li>
+                )}
                 <li>
-                  <a href={site.whatsapp} target="_blank" rel="noopener">
-                    WhatsApp
-                  </a>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
                 </li>
-                <li>{site.email}</li>
               </ul>
             </div>
             <div>
@@ -48,7 +52,7 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="#vouchers">Gift vouchers</a>
+                  <a href={vouchersHref}>Gift vouchers</a>
                 </li>
               </ul>
             </div>
@@ -59,7 +63,7 @@ export default function Footer() {
           <div className="footer-base">
             <Logo />
             <span>
-              © {YEAR} Go Surf Girl · {site.domain}
+              © {YEAR} Go Surf Girl · {site.domain} · <a href="/privacy">Privacy policy</a>
             </span>
           </div>
         </div>

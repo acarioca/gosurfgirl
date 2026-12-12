@@ -1,7 +1,10 @@
 // Hosted trip calendar. `page` links a trip to its own detail page.
-export const trips = [
-  { place: 'Australia', tagline: 'Sun, sand and good company down under', when: 'March 2027' },
-  { place: 'Indonesia', tagline: 'Warm water and world-class reef breaks', when: 'July 2027' },
-  { place: 'Maldives', tagline: 'Turquoise lagoons and island life', when: 'September 2027', page: '#trip-maldives' },
-  { place: 'Philippines', tagline: 'Tropical swell, off the beaten path', when: 'November 2027' },
+// Set `hidden: true` to take a trip off the calendar without deleting it.
+const allTrips = [
+  { place: 'Australia', tagline: 'Sydney wave pool', when: '2027 · dates TBC' },
+  { place: 'Indonesia', tagline: 'Warm water and world-class reef breaks', when: 'July 2027', hidden: true },
+  { place: 'Maldives', tagline: 'Turquoise lagoons and island life', when: '2027 · dates TBC', page: '#trip-maldives' },
+  { place: 'Philippines', tagline: 'Tropical swell, off the beaten path', when: 'November 2027', hidden: true },
 ]
+
+export const trips = allTrips.filter((t) => !t.hidden)

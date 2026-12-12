@@ -6,7 +6,6 @@ const interests = [
   'Private surf trip',
   'Online private coaching',
   'Surf travel planning',
-  'Maldives surf clinic',
   'Surf trip interest list',
   'Online support (video consultation)',
   'From Fear to Confidence session',
@@ -19,7 +18,9 @@ const levels = ['Never surfed', 'Beginner', 'Intermediate', 'Advanced']
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
-export default function ContactForm() {
+export default function ContactForm({ interest }) {
+  // A link like #contact?interest=Online%20private%20coaching pre-selects that option.
+  const preselected = interests.includes(interest) ? interest : undefined
   const [note, setNote] = useState('')
 
   function handleSubmit(e) {
@@ -45,7 +46,7 @@ export default function ContactForm() {
       </div>
       <div className="field">
         <label htmlFor="f-interest">I&rsquo;m interested in</label>
-        <select id="f-interest" name="interest">
+        <select id="f-interest" name="interest" defaultValue={preselected}>
           {interests.map((o) => (
             <option key={o}>{o}</option>
           ))}
@@ -74,6 +75,9 @@ export default function ContactForm() {
       </div>
       <p className="formnote" aria-live="polite">
         {note}
+      </p>
+      <p className="formlegal">
+        By sending this form you agree to our <a href="/privacy">Privacy policy</a>.
       </p>
     </form>
   )

@@ -2,7 +2,8 @@ import Waves from '../components/Waves.jsx'
 import HeroMedia from '../components/HeroMedia.jsx'
 import VoucherCard from '../components/VoucherCard.jsx'
 import { SectionHead } from '../components/Blocks.jsx'
-import { site } from '../data/site.js'
+import { shopHref, site, vouchersHref } from '../data/site.js'
+import { trips } from '../data/trips.js'
 
 const offers = [
   {
@@ -55,7 +56,7 @@ const offers = [
     tone: 'o-plain full',
     tag: 'Shop',
     title: 'Coach-approved surf gear',
-    href: '#shop',
+    href: shopHref,
     img: ['/images/merch.svg', 'Illustration of Go Surf Girl merchandise: a T-shirt, cap and tote bag with the logo'],
     text: 'The surf products we use and trust: surf kits, our essential favourites and Go Surf Girl merch.',
   },
@@ -70,11 +71,27 @@ const instagramTiles = [
   ['/images/why.jpg', 'Sitting on a surfboard over a clear coral reef, arms raised and smiling'],
 ]
 
-// TODO: replace with real client testimonials (with permission).
 const testimonials = [
-  { quote: '[Client testimonial, added with permission]', who: '[First name · level or where they surfed]' },
-  { quote: '[Client testimonial, added with permission]', who: '[First name · level or where they surfed]' },
-  { quote: '[Client testimonial, added with permission]', who: '[First name · level or where they surfed]' },
+  {
+    quote:
+      'If you want to improve your surfing at any level (advanced beginner here), you should book in with Ananda. Surf and ocean skills, and video analysis included (so helpful). She is so encouraging; she spotted where I went wrong and cheered for the wins. Really fun morning! 🌊🌊🌊',
+    who: 'Jo, Peregian Beach',
+  },
+  {
+    quote:
+      'Ananda’s coaching helped me so much! She is attuned, attentive and super encouraging. Feedback from video footage of each lesson was really great, and I felt safe and motivated to keep pushing myself to places I wouldn’t have gone on my own. Thanks so much, Ananda!!',
+    who: 'Robyn, Sunrise Beach',
+  },
+  {
+    quote:
+      'I had fears around being dumped in the surf, and Ananda really took care to make sure I felt safe and comfortable in the water, just playing on the board before trying to pop up. She adapts her teaching style to suit your needs and never makes it only about riding the wave. It’s about enjoying the entire experience, from applying sunscreen to shrieking with delight when you do pop up!',
+    who: 'Amanda, Peregian Beach',
+  },
+  {
+    quote:
+      'Ananda is a highly experienced surf coach who has worked for several years as a surf instructor at resorts and on yachts in the Maldives. She is patient, supportive and observant when discussing our surfing style captured on film. I highly recommend her as a surf instructor.',
+    who: 'Christine, Verrierdale',
+  },
 ]
 
 function ArrowIcon() {
@@ -143,7 +160,7 @@ export default function Home() {
                 <dd>years (almost!) of coaching</dd>
               </div>
               <div>
-                <dt>4</dt>
+                <dt>{trips.length}</dt>
                 <dd>hosted surf trips in 2027</dd>
               </div>
               <div>
@@ -206,8 +223,8 @@ export default function Home() {
           <div className="postcards">
             {testimonials.map((t, i) => (
               <figure className="postcard" key={i} data-reveal>
-                <blockquote>{t.quote}</blockquote>
-                <figcaption>{t.who}</figcaption>
+                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption>&mdash; {t.who}</figcaption>
               </figure>
             ))}
           </div>
@@ -223,7 +240,7 @@ export default function Home() {
               Know a girl of any age who dreams of riding waves? Give her a session with a coach who understands.
             </p>
             <div>
-              <a className="btn" href="#vouchers">See gift vouchers</a>
+              <a className="btn" href={vouchersHref}>See gift vouchers</a>
             </div>
           </div>
           <div data-reveal>

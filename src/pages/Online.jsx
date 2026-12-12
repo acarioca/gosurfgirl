@@ -1,3 +1,4 @@
+import { posts } from '../data/posts.jsx'
 import { Cta, SectionHead, Steps, Topics } from '../components/Blocks.jsx'
 
 const consultationTopics = [
@@ -110,11 +111,24 @@ export default function Online() {
 
       <section className="band sand" id="blog">
         <div className="in">
-          <SectionHead eyebrow="Blog · coming soon" title="Stories, tips and advice">
+          <SectionHead eyebrow="Blog" title="Stories, tips and advice">
             <p className="lede">
               Articles for girls of all ages who surf, from the Go Surf Girl coaches. Here&rsquo;s a taste of what&rsquo;s coming.
             </p>
           </SectionHead>
+          <div className="post-list">
+            {posts.map((post) => (
+              <a className="post-card" href={`#blog/${post.slug}`} key={post.slug}>
+                <div className="post-card-img">
+                  <img src={post.image} alt={post.imageAlt} loading="lazy" />
+                </div>
+                <div className="post-card-body">
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                </div>
+              </a>
+            ))}
+          </div>
           <Topics items={blogTeasers} />
         </div>
       </section>

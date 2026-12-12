@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
 import Waves from './Waves.jsx'
-import { nav, site } from '../data/site.js'
+import { features, nav, site } from '../data/site.js'
 
 function InstagramIcon() {
   return (
@@ -25,8 +25,8 @@ function WhatsAppIcon() {
 export default function Header({ page }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  // The Maldives trip page lives under "Surf Trips" in the nav.
-  const current = page.startsWith('trip-') ? 'trips' : page
+  // The Maldives trip page lives under "Surf trips" in the nav; blog posts under "Online support" (where the blog is).
+  const current = page.startsWith('trip-') ? 'trips' : page === 'post' ? 'online' : page
   const close = () => setOpen(false)
 
   useEffect(() => {
@@ -71,9 +71,11 @@ export default function Header({ page }) {
             <a className="icon-link" href={site.instagram} target="_blank" rel="noopener" aria-label="Go Surf Girl on Instagram">
               <InstagramIcon />
             </a>
-            <a className="icon-link" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Message Go Surf Girl on WhatsApp">
-              <WhatsAppIcon />
-            </a>
+            {features.whatsapp && (
+              <a className="icon-link" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Message Go Surf Girl on WhatsApp">
+                <WhatsAppIcon />
+              </a>
+            )}
             <a className="btn sun book-btn" href="#contact" onClick={close}>
               Book now
             </a>
@@ -111,9 +113,11 @@ export default function Header({ page }) {
             <a className="icon-link" href={site.instagram} target="_blank" rel="noopener" aria-label="Go Surf Girl on Instagram">
               <InstagramIcon />
             </a>
-            <a className="icon-link" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Message Go Surf Girl on WhatsApp">
-              <WhatsAppIcon />
-            </a>
+            {features.whatsapp && (
+              <a className="icon-link" href={site.whatsapp} target="_blank" rel="noopener" aria-label="Message Go Surf Girl on WhatsApp">
+                <WhatsAppIcon />
+              </a>
+            )}
           </div>
         </div>
         <Waves className="menu-waves" colors={['var(--blue-light)', 'var(--blue)', 'var(--ocean)']} />

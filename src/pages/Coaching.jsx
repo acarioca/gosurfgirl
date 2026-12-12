@@ -51,10 +51,10 @@ export default function Coaching() {
             <Offer
               half
               img={{ src: '/images/online.jpg', alt: 'A surfer carving a turn through golden spray at sunset' }}
-              where="Online · coming soon"
+              where="Online"
               title="Online private coaching"
-              href="#contact"
-              cta="Register interest"
+              href="#contact?interest=Online%20private%20coaching"
+              cta="Book now"
             >
               Ongoing one-on-one coaching from anywhere in the world. Send your clips for video analysis and work on technique,
               manoeuvres and surf theory, plus physical conditioning with yoga, Pilates, breathwork and personal training for

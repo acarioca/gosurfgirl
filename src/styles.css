@@ -245,4 +245,45 @@ label { font-size: 14px; font-weight: 600; color: var(--on-ocean-muted); }
 input, select, textarea { font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px 14px; min-height: 48px; width: 100%; }
 textarea { min-height: 130px; resize: vertical; }
 .formnote { grid-column: 1 / -1; font-size: 14px; color: var(--on-ocean-muted); min-height: 1.5em; }
+.formlegal, .formsmall { grid-column: 1 / -1; font-size: 13px; color: var(--on-ocean-muted); }
+.formlegal a, .formsmall a { color: inherit; text-underline-offset: 3px; }
 
+
+/* Team profile subheadings ("Why train with Anne") and closing quote: same type as other small headings (.topic h3). */
+.member-sub { margin: 10px 0 -8px; font-family: var(--sans); font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; }
+.member-quote { font-size: 18px; color: var(--muted); }
+
+/* Long-form text: blog posts and the privacy policy. */
+.prose { max-width: 68ch; }
+.prose h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin-top: 10px; }
+.prose h2 { margin: 36px 0 10px; font-family: var(--sans); font-weight: 600; font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; }
+.prose p { margin: 0 0 18px; font-size: 17.5px; line-height: 1.75; }
+.prose p strong { font-weight: 600; color: var(--ink); }
+.prose p:has(> strong:only-child) { margin: 32px 0 10px; }
+.prose ul { margin: 0 0 18px; padding-left: 22px; font-size: 17.5px; line-height: 1.75; }
+.prose li { margin-bottom: 6px; }
+.prose a { color: var(--blue-deep); text-underline-offset: 3px; }
+.post-byline { margin: 14px 0 32px !important; font-size: 17px !important; color: var(--muted); }
+
+/* Blog post */
+.post { padding-bottom: clamp(64px, 9vw, 110px); }
+.post-banner { aspect-ratio: 2 / 1; max-height: 70vh; width: 100%; overflow: hidden; background: var(--blue-light); }
+.post-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 100%; }
+@media (max-width: 760px) { .post-banner { aspect-ratio: 4 / 3; } }
+.post .prose { margin-top: clamp(32px, 5vw, 56px); }
+.post .eyebrow a { color: inherit; text-decoration: none; }
+
+/* Blog listing card */
+.post-list { margin-top: 36px; }
+.post-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.post-card-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--blue-light); }
+.post-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 100%; }
+.post-card-body { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(24px, 4vw, 44px); }
+.post-card-body h3 { font-family: var(--display); font-weight: 560; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
+.post-card-body p { color: var(--muted); }
+.post-card:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
+@media (max-width: 760px) { .post-card { grid-template-columns: minmax(0, 1fr); } }
+
+/* Privacy policy */
+.legal { padding-bottom: clamp(64px, 9vw, 110px); }

@@ -11,6 +11,8 @@ import Online from './pages/Online.jsx'
 import Shop from './pages/Shop.jsx'
 import Faq from './pages/Faq.jsx'
 import Contact from './pages/Contact.jsx'
+import BlogPost from './pages/BlogPost.jsx'
+import Privacy from './pages/Privacy.jsx'
 
 const PAGE_COMPONENTS = {
   home: Home,
@@ -19,21 +21,24 @@ const PAGE_COMPONENTS = {
   trips: Trips,
   'trip-maldives': TripMaldives,
   online: Online,
-  shop: Shop,
+  shop: Shop, // only reachable while features.shop is on (see useHashRoute)
   faq: Faq,
   contact: Contact,
+  post: BlogPost,
+  privacy: Privacy,
 }
 
 export default function App() {
-  const { page } = useHashRoute()
+  const route = useHashRoute()
+  const { page } = route
   const Page = PAGE_COMPONENTS[page]
-  useReveal(page)
+  useReveal(page + (route.slug || ''))
 
   return (
     <>
       <Header page={page} />
       <main>
-        <Page />
+        <Page slug={route.slug} params={route.params} />
       </main>
       <Footer />
     </>
