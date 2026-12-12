@@ -2,7 +2,7 @@ import Waves from '../components/Waves.jsx'
 import HeroMedia from '../components/HeroMedia.jsx'
 import VoucherCard from '../components/VoucherCard.jsx'
 import { SectionHead } from '../components/Blocks.jsx'
-import { shopHref, site, vouchersHref } from '../data/site.js'
+import { features, shopHref, site, vouchersHref } from '../data/site.js'
 import { trips } from '../data/trips.js'
 
 const offers = [
@@ -53,6 +53,7 @@ const offers = [
     ),
   },
   {
+    hidden: !features.shop, // shown again when the Shop switch in site.js is turned on
     tone: 'o-plain full',
     tag: 'Shop',
     title: 'Coach-approved surf gear',
@@ -183,7 +184,7 @@ export default function Home() {
             </SectionHead>
           </div>
           <div className="bento">
-            {offers.map((o) => (
+            {offers.filter((o) => !o.hidden).map((o) => (
               <a className={`ocard ${o.tone}`} href={o.href} key={o.title} data-reveal>
                 <div className="ocard-body">
                   <p className="tag">{o.tag}</p>
