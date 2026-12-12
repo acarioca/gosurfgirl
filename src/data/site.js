@@ -5,6 +5,10 @@ export const site = {
   whatsapp: 'https://wa.me/', // TODO: add the business number, e.g. https://wa.me/61400000000
   domain: 'gosurfgirl.com',
   email: 'hello@gosurfgirl.com',
+  // Where the enquiry form sends. FormSubmit (formsubmit.co) emails each enquiry to this address, no account needed.
+  // The very first enquiry triggers an activation email to hello@gosurfgirl.com: click "Activate" in it once.
+  // After activating, FormSubmit gives a random alias; you can swap the email below for it to hide the address.
+  formEndpoint: 'https://formsubmit.co/ajax/hello@gosurfgirl.com',
   // Hero background video (optional). Drop an .mp4 in public/videos/ and set e.g. '/videos/hero.mp4'.
   // Keep it short (10–20s loop), muted, ~1920px wide, under ~6MB. Leave empty to show the photo.
   heroVideo: '',

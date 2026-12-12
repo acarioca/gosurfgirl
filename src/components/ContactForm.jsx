@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { site } from '../data/site'
 
 const interests = [
   'Private surf coaching',
@@ -22,16 +23,44 @@ export default function ContactForm({ interest }) {
   // A link like #contact?interest=Online%20private%20coaching pre-selects that option.
   const preselected = interests.includes(interest) ? interest : undefined
   const [note, setNote] = useState('')
+  const [status, setStatus] = useState('idle') // idle | sending | sent
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    const data = Object.fromEntries(new FormData(e.currentTarget))
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+    if (data._honey) return // spam bot filled the hidden field
     if (!data.name.trim() || !EMAIL_RE.test(data.email.trim())) {
       setNote('Please add your name and a valid email address.')
       return
     }
-    // TODO: send `data` to a form backend (e.g. Formspree, Resend, or a serverless function).
-    setNote('This is a draft site, so the form is not connected yet. On the live site this will send your enquiry to Go Surf Girl.')
+    setStatus('sending')
+    setNote('Sending…')
+    try {
+      const res = await fetch(site.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New enquiry: ${data.interest} (${data.name.trim()})`,
+          _template: 'table',
+          _captcha: 'false',
+          name: data.name.trim(),
+          email: data.email.trim(),
+          interest: data.interest,
+          level: data.level,
+          where: data.where,
+          message: data.message,
+        }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || json.success === false || json.success === 'false') throw new Error(json.message || res.status)
+      form.reset()
+      setStatus('sent')
+      setNote("Thanks! Your enquiry is on its way. We'll be in touch soon.")
+    } catch {
+      setStatus('idle')
+      setNote(`Sorry, something went wrong. Please try again or email us at ${site.email}.`)
+    }
   }
 
   return (
@@ -69,8 +98,9 @@ export default function ContactForm({ interest }) {
         <textarea id="f-msg" name="message" />
       </div>
       <div className="field wide">
-        <button className="btn" type="submit">
-          Send enquiry
+        <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
+        <button className="btn" type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send enquiry'}
         </button>
       </div>
       <p className="formnote" aria-live="polite">
